@@ -8,7 +8,7 @@ export default function App() {
       <div className="max-w-6xl mx-auto px-6 py-8">
         <header className="mb-8">
           <h1 className="text-2xl font-bold">FreeTrack</h1>
-          <p className="text-sm text-neutral-400">Kanban + time tracker buat freelancer</p>
+          <p className="text-sm text-neutral-400">Kanban board + time tracker for freelancers</p>
         </header>
         <div className="space-y-8">
           <Board />

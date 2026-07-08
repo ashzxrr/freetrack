@@ -69,7 +69,7 @@ export default function TaskCard({ task }) {
       )}
       {task.rate > 0 && (
         <p className="text-xs text-emerald-400 mt-0.5">
-          Rp {task.rate.toLocaleString('id-ID')}/jam
+          Rp {task.rate.toLocaleString('id-ID')}/hour
         </p>
       )}
 

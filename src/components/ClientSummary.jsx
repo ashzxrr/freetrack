@@ -4,7 +4,7 @@ import { useBoardStore } from '../store/boardStore'
 const formatTime = (seconds) => {
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
-  return `${hours}j ${minutes}m`
+  return `${hours}h ${minutes}m`
 }
 
 export default function ClientSummary() {
@@ -13,7 +13,7 @@ export default function ClientSummary() {
   const sortedClients = useMemo(() => {
     // Group tasks by client
     const clientGroups = Object.values(tasks).reduce((acc, task) => {
-      const clientName = task.client || 'Tanpa Client'
+      const clientName = task.client || 'No Client'
       if (!acc[clientName]) {
         acc[clientName] = {
           totalSeconds: 0,
@@ -30,8 +30,8 @@ export default function ClientSummary() {
     }, {})
 
     return Object.entries(clientGroups).sort(([nameA], [nameB]) => {
-      if (nameA === 'Tanpa Client') return 1
-      if (nameB === 'Tanpa Client') return -1
+      if (nameA === 'No Client') return 1
+      if (nameB === 'No Client') return -1
       return nameA.localeCompare(nameB)
     })
   }, [tasks])
@@ -42,7 +42,7 @@ export default function ClientSummary() {
 
   return (
     <div className="mt-8">
-      <h2 className="text-sm font-semibold text-neutral-300 mb-3">Ringkasan Client</h2>
+      <h2 className="text-sm font-semibold text-neutral-300 mb-3">Client Summary</h2>
       <div className="bg-neutral-900 rounded-xl p-4 border border-neutral-800">
         <div className="space-y-2">
           {sortedClients.map(([clientName, { totalSeconds, totalIncome }]) => (

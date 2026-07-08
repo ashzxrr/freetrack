@@ -10,7 +10,7 @@ export default function Analytics() {
   const { dailyHours, incomeByClient } = useMemo(() => {
     const allTasks = Object.values(tasks)
 
-    // Dataset 1: Jam kerja per hari (7 hari terakhir)
+    // Dataset 1: Daily work hours (last 7 days)
     const dailyData = {}
     const today = new Date()
 
@@ -48,7 +48,7 @@ export default function Analytics() {
     // Dataset 2: Income per client
     const clientIncome = {}
     allTasks.forEach((task) => {
-      const clientName = task.client || 'Tanpa Client'
+      const clientName = task.client || 'No Client'
       if (!clientIncome[clientName]) {
         clientIncome[clientName] = 0
       }
@@ -63,8 +63,8 @@ export default function Analytics() {
         value,
       }))
       .sort((a, b) => {
-        if (a.name === 'Tanpa Client') return 1
-        if (b.name === 'Tanpa Client') return -1
+        if (a.name === 'No Client') return 1
+        if (b.name === 'No Client') return -1
         return b.value - a.value
       })
 
@@ -78,7 +78,7 @@ export default function Analytics() {
       <div className="mt-8">
         <h2 className="text-sm font-semibold text-neutral-300 mb-3">Analytics</h2>
         <div className="bg-neutral-900 rounded-xl p-4 border border-neutral-800">
-          <p className="text-xs text-neutral-400">Belum ada data</p>
+          <p className="text-xs text-neutral-400">No data yet</p>
         </div>
       </div>
     )
@@ -89,9 +89,9 @@ export default function Analytics() {
       <h2 className="text-sm font-semibold text-neutral-300 mb-3">Analytics</h2>
       <div className="bg-neutral-900 rounded-xl p-4 border border-neutral-800">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-          {/* Bar Chart: Jam kerja per hari */}
+          {/* Bar Chart: Daily work hours */}
           <div className="mb-4 md:mb-0">
-            <h3 className="text-xs font-medium text-neutral-300 mb-3">Jam Kerja (7 Hari Terakhir)</h3>
+            <h3 className="text-xs font-medium text-neutral-300 mb-3">Work Hours (Last 7 Days)</h3>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={dailyHours}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#404040" />
@@ -103,7 +103,7 @@ export default function Analytics() {
                     border: '1px solid #404040',
                     borderRadius: '6px',
                   }}
-                  formatter={(value) => [`${value}j`, 'Jam']}
+                  formatter={(value) => [`${value}h`, 'Hours']}
                   labelStyle={{ color: '#d4d4d4' }}
                 />
                 <Bar dataKey="hours" fill="#10b981" radius={[4, 4, 0, 0]} />

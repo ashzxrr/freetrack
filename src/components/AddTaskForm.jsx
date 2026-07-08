@@ -24,19 +24,19 @@ export default function AddTaskForm() {
       <input
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="Nama task..."
+        placeholder="Task name..."
         className="w-full sm:flex-1 sm:min-w-[160px] bg-neutral-800 text-sm text-neutral-100 rounded-lg px-3 py-2 outline-none focus:ring-1 focus:ring-emerald-500"
       />
       <input
         value={client}
         onChange={(e) => setClient(e.target.value)}
-        placeholder="Client (opsional)"
+        placeholder="Client (optional)"
         className="w-full sm:w-40 bg-neutral-800 text-sm text-neutral-100 rounded-lg px-3 py-2 outline-none focus:ring-1 focus:ring-emerald-500"
       />
       <input
         value={rate}
         onChange={(e) => setRate(e.target.value)}
-        placeholder="Rate/jam (Rp)"
+        placeholder="Rate/hour (Rp)"
         type="number"
         className="w-full sm:w-36 bg-neutral-800 text-sm text-neutral-100 rounded-lg px-3 py-2 outline-none focus:ring-1 focus:ring-emerald-500"
       />
@@ -44,7 +44,7 @@ export default function AddTaskForm() {
         type="submit"
         className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-sm font-medium text-white rounded-lg px-4 py-2 transition-colors"
       >
-        + Tambah
+        + Add
       </button>
     </form>
   )

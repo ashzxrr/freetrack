@@ -1,18 +1,18 @@
 # FreeTrack
 
-Kanban board + time tracker buat freelancer — bantu ngatur task, ngelacak jam kerja per client, dan ngitung estimasi income secara otomatis.
+Kanban board + time tracker for freelancers — helps organize tasks, track work hours per client, and automatically calculate income estimates.
 
-Dibangun sebagai project belajar React sambil nambah portofolio, dari nol tanpa backend (semua data tersimpan di `localStorage`).
+Built as a React learning project to strengthen portfolio skills, from scratch with no backend (all data stored in `localStorage`).
 
-## ✨ Fitur
+## ✨ Features
 
-- **Kanban Board** — 3 kolom (To Do / In Progress / Done) dengan drag & drop antar kolom dan reorder dalam kolom
-- **Time Tracker** — Start/stop timer per task, durasi kerja terhitung otomatis dan tetap akurat walau browser di-refresh (dihitung dari timestamp, bukan counter biasa)
-- **Income Calculator** — Estimasi pendapatan otomatis dari durasi kerja × rate per jam
-- **Ringkasan Client** — Total jam kerja dan total income per client, tergroup otomatis
-- **Analytics Dashboard** — Bar chart jam kerja 7 hari terakhir & pie chart income per client
-- **Persist Data** — Semua data tersimpan otomatis di `localStorage`, gak hilang saat refresh
-- **Responsive** — Nyaman dipakai dari mobile sampai desktop
+- **Kanban Board** — 3 columns (To Do / In Progress / Done) with drag & drop between columns and reorder within columns
+- **Time Tracker** — Start/stop timer per task, work duration calculated automatically and remains accurate even when browser refreshes (calculated from timestamps, not regular counters)
+- **Income Calculator** — Automatic income estimation from work duration × hourly rate
+- **Client Summary** — Total work hours and total income per client, automatically grouped
+- **Analytics Dashboard** — Bar chart of work hours for the last 7 days & pie chart of income per client
+- **Persist Data** — All data automatically saved to `localStorage`, no loss on page refresh
+- **Responsive** — Comfortable to use from mobile to desktop
 
 ## 🛠️ Tech Stack
 
@@ -24,9 +24,9 @@ Dibangun sebagai project belajar React sambil nambah portofolio, dari nol tanpa 
 
 ## 📸 Preview
 
-_(tambahkan screenshot board, time tracker, dan analytics di sini)_
+_(Add screenshots of board, time tracker, and analytics here)_
 
-## 🚀 Menjalankan Secara Lokal
+## 🚀 Run Locally
 
 ```bash
 git clone <repo-url>
@@ -35,37 +35,37 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`
+Open `http://localhost:5173`
 
-## 📁 Struktur Project
+## 📁 Project Structure
 
 ```
 src/
   store/
     boardStore.js       # State management (tasks, columns, time tracking)
   components/
-    Board.jsx           # DndContext + render kolom
-    Column.jsx          # Droppable area per kolom
-    TaskCard.jsx         # Draggable card + timer + income
-    AddTaskForm.jsx       # Form tambah task
-    ClientSummary.jsx    # Ringkasan total jam & income per client
-    Analytics.jsx         # Bar chart & pie chart
+    Board.jsx           # DndContext + render columns
+    Column.jsx          # Droppable area per column
+    TaskCard.jsx        # Draggable card + timer + income
+    AddTaskForm.jsx     # Form to add task
+    ClientSummary.jsx   # Summary of total hours & income per client
+    Analytics.jsx       # Bar chart & pie chart
   App.jsx
 ```
 
-## 💡 Kenapa Project Ini
+## 💡 Why This Project
 
-Dibangun buat mengasah kemampuan React di luar stack utama (Laravel/PHP), dengan fokus ke:
-- State management yang scalable (Zustand)
-- Drag and drop interaction yang smooth
-- Data persistence tanpa backend
-- Data visualization dengan Recharts
-- Responsive design dari mobile ke desktop
+Built to sharpen React skills beyond the primary stack (Laravel/PHP), with focus on:
+- Scalable state management (Zustand)
+- Smooth drag and drop interactions
+- Data persistence without backend
+- Data visualization with Recharts
+- Responsive design from mobile to desktop
 
-## 🗺️ Roadmap Selanjutnya
+## 🗺️ Future Roadmap
 
-- [ ] Backend + database (biar bisa dipakai multi-device)
-- [ ] Export laporan income ke PDF/Excel
+- [ ] Backend + database (to enable multi-device usage)
+- [ ] Export income reports to PDF/Excel
 - [ ] Filter analytics by custom date range
 - [ ] Multi-board / project support
 

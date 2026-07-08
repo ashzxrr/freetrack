@@ -14,7 +14,7 @@ export const useBoardStore = create(
     (set, get) => ({
       columns: COLUMNS,
       tasks: {
-        // id: { id, title, client, rate, status, createdAt }
+        // id: { id, title, client, rate, status, createdAt, isTracking, sessions, totalSeconds }
       },
 
       addTask: ({ title, client, rate }) => {
